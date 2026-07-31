@@ -20,9 +20,9 @@
   <main>
     <section id="home" class="home-screen">
       <div class="home-title">
-        <!-- <span class="badge">하고 싶은 활동을 눌러요</span> -->
+
         <h2>오늘은 무엇을 할까요?</h2>
-        <!-- <p>한 번에 한 가지 활동만 해요.</p> -->
+
       </div>
       <div class="mission-grid">
         <button id="securityModeButton" class="mission-card security-card" type="button" aria-label="AI 보안 테스트">
@@ -32,14 +32,14 @@
               <path d="M32 45h.1"></path>
             </svg></span>
           <strong>AI와 보안</strong>
-          <!-- <small>넣어도 되는 정보와<br>위험한 정보를 구별해요.</small> -->
+
         </button>
         <button id="speakerModeButton" class="mission-card future-card" type="button" aria-label="금쪽이 스피커 질문지">
           <span class="mission-icon" aria-hidden="true">
             <img src="assets/cards/gold-speaker.svg" alt="">
           </span>
           <strong>금쪽이</strong>
-          <!-- <small>그림을 고르고<br>AI 문장을 만들어요.</small> -->
+
         </button>
 
         <button id="copyPracticeModeButton" class="mission-card practice-card" type="button" aria-label="복사 붙여넣기 연습">
@@ -59,7 +59,7 @@
               <path d="M44 13h10"></path>
             </svg></span>
           <strong>미래의 나</strong>
-          <!-- <small>그림을 고르고<br>AI 문장을 만들어요.</small> -->
+
         </button>
         <button id="introModeButton" class="mission-card intro-card" type="button" aria-label="나를 소개해요">
           <span class="mission-icon" aria-hidden="true"><svg viewBox="0 0 64 64">
@@ -67,7 +67,7 @@
               <path d="M16 51c3.5-10 11-15 16-15s12.5 5 16 15"></path>
             </svg></span>
           <strong>나를 소개해요</strong>
-          <!-- <small>내 정보를 넣고<br>제미나이 질문을 만들어요.</small> -->
+
         </button>
 
 
@@ -153,11 +153,7 @@
         <a class="secondary green-border action-link" href="https://wrtn.ai/" target="_blank" rel="noopener">뤼튼으로 이동</a>
       </div>
       <p id="introCopyStatus" class="copy-status" aria-live="assertive"></p>
-      <!-- <div class="paste-guide green-guide">
-        <h3>다음 행동</h3>
-        <p><strong>① 질문 복사</strong> → <strong>② 제미나이 열기</strong> → <strong>③ 붙여넣기</strong> → <strong>④ 만들어진 자기소개
-            확인</strong></p>
-      </div> -->
+
       <details class="fallback-box">
         <summary>생성형 AI가 어려우면 여기를 눌러요</summary>
         <p>아래 문장은 구글 홈페이지에 바로 사용할 수 있어요.</p>
@@ -208,12 +204,7 @@
         <button id="restartFutureButton" class="secondary" type="button">다시 고르기</button>
       </div>
       <p id="copyStatus" class="copy-status" aria-live="assertive"></p>
-      <!-- <div class="paste-guide">
-        <h3>다음 행동</h3>
-        <p><strong>① 문장 복사</strong> → <strong>② 생성형 AI 열기</strong> → <strong>③ 붙여넣기</strong> → <strong>④ 이미지 2장 중
-            선택</strong></p>
-        <p>🔒 이름·주소·전화번호는 AI에 입력하지 않아요.</p>
-      </div> -->
+
     </section>
 
     <section id="speakerResult" class="result speaker-only-result hidden" aria-live="polite">
@@ -233,28 +224,24 @@
     <section id="copyPractice" class="panel practice-panel hidden" aria-live="polite">
       <span class="badge orange">연습 활동</span>
       <h2>복사 붙여넣기 연습</h2>
-      <!-- <p class="lead">처음에는 드래그만, 다음에는 복사, 마지막에는 붙여넣기까지 연습해요.</p> -->
-      <div class="practice-stage">
-        <p id="practiceStepText" class="practice-step-text"></p>
-        <p id="practiceGuide" class="practice-guide-text"></p>
-        <div id="practiceTargetBox" class="copy-target" aria-label="드래그로 지정할 글자">
-          <span id="practiceTarget"></span>
-        </div>
-        <label id="practiceInputArea" class="practice-field" for="practiceInput">
-          <span>아래 칸을 누르고 Ctrl+V를 눌러요</span>
-          <textarea id="practiceInput" rows="4" autocomplete="off"></textarea>
-        </label>
-        <div class="practice-actions">
-          <button id="practiceNextButton" class="secondary orange-border" type="button">다음 단계</button>
-          <button id="practiceRestartButton" class="secondary orange-border hidden" type="button">다시하기</button>
-          <button id="practiceHomeButton" class="secondary orange-border hidden" type="button">처음 화면으로</button>
-        </div>
-        <p id="practiceStatus" class="practice-status" aria-live="assertive"></p>
+
+      <p id="practiceStepText" class="practice-step-text"></p>
+      <p id="practiceGuide" class="practice-guide-text"></p>
+      <div id="practiceTargetBox" class="copy-target" aria-label="드래그로 지정할 글자">
+        <span id="practiceTarget"></span>
       </div>
-      <!-- <div class="paste-guide orange-guide">
-        <h3>연습 순서</h3>
-        <p><strong>1-4단계 드래그</strong> → <strong>5-7단계 드래그+Ctrl+C</strong> → <strong>8-10단계 드래그+Ctrl+C+Ctrl+V</strong></p>
-      </div> -->
+      <label id="practiceInputArea" class="practice-field" for="practiceInput">
+        <span>아래 칸을 누르고 Ctrl+V를 눌러요</span>
+        <textarea id="practiceInput" rows="4" autocomplete="off"></textarea>
+      </label>
+      <div class="practice-actions">
+        <button id="practiceNextButton" class="secondary orange-border" type="button">다음 단계</button>
+        <button id="practiceRestartButton" class="secondary orange-border hidden" type="button">다시하기</button>
+        <button id="practiceHomeButton" class="secondary orange-border hidden" type="button">처음 화면으로</button>
+      </div>
+      <p id="practiceStatus" class="practice-status" aria-live="assertive"></p>
+      </div>
+
     </section>
 
     <div id="practiceCompleteModal" class="modal-backdrop hidden" role="dialog" aria-modal="true"
