@@ -5,11 +5,10 @@
   const screens = [
     "home",
     "introForm",
-    "introResult",
     "futureWelcome",
     "picker",
     "futureResult",
-    "speakerResult",
+    "gameMaker",
     "copyPractice",
     "securityTest",
   ];
@@ -20,13 +19,8 @@
   let practiceCopied = false;
   let favoriteChoice = "";
   let strengthChoice = "";
-  let securityCorrectCount = 0;
-  let securityCompleteAfterFeedback = false;
-  let securityDeck = [];
   const answers = {};
-  const speakerAnswers = {};
   const practiceItems = cfg.practiceItems || [];
-  const securityCards = cfg.securityCards || [];
 
   function show(id) {
     screens.forEach((name) => $(name).classList.toggle("hidden", name !== id));
@@ -214,153 +208,10 @@
       .map(({ item }) => item);
   }
 
-  function startSecurityGame() {
-    securityCorrectCount = 0;
-    securityCompleteAfterFeedback = false;
-    securityDeck = shuffle(securityCards).map((card) => ({
-      ...card,
-      clicked: false,
-    }));
-    closeSecurityFeedback();
-    closeSecurityComplete();
-    renderSecurityGame();
-  }
+  function startSecurityGame() { window.securityLearning.start(); }
 
-  function renderSecurityGame() {
-    $("securityScore").textContent = `맞힌 카드 ${securityCorrectCount} / 5`;
-    $("securityCardGrid").innerHTML = securityDeck
-      .map(
-        (card) => `
-          <button class="security-game-card${card.clicked ? " clicked" : ""}" type="button" data-card-id="${html(card.id)}" ${card.clicked ? "disabled" : ""}>
-            <span class="security-card-icon">${html(card.icon)}</span>
-            <strong>${html(card.label)}</strong>
-          </button>
-        `,
-      )
-      .join("");
-    $("securityCardGrid")
-      .querySelectorAll("button")
-      .forEach((button) => {
-        button.onclick = () => chooseSecurityCard(button.dataset.cardId);
-      });
-  }
-
-  function chooseSecurityCard(cardId) {
-    const card = securityDeck.find((item) => item.id === cardId);
-    if (!card || card.clicked || securityCorrectCount >= 7) return;
-    card.clicked = true;
-    if (card.safe) securityCorrectCount += 1;
-    renderSecurityGame();
-    showSecurityFeedback(card);
-  }
-
-  function showSecurityFeedback(card) {
-    $("securityFeedbackBox").classList.toggle("safe", card.safe);
-    $("securityFeedbackBox").classList.toggle("danger", !card.safe);
-    $("securityFeedbackIcon").textContent = card.safe ? "O" : "X";
-    $("securityFeedbackTitle").textContent = card.safe
-      ? "맞았어요!"
-      : "경고! 조심해요";
-    $("securityFeedbackText").textContent = card.reason;
-    securityCompleteAfterFeedback = card.safe && securityCorrectCount >= 5;
-    $("securityFeedbackCloseButton").textContent = securityCompleteAfterFeedback
-      ? "완료 보기"
-      : "계속하기";
-    $("securityFeedbackModal").classList.remove("hidden");
-  }
-
-  function closeSecurityFeedback() {
-    $("securityFeedbackModal").classList.add("hidden");
-  }
-
-  function closeSecurityComplete() {
-    $("securityCompleteModal").classList.add("hidden");
-  }
-
-  function closeSecurityFeedbackAndMaybeComplete() {
-    closeSecurityFeedback();
-    if (securityCompleteAfterFeedback) {
-      $("securityCompleteModal").classList.remove("hidden");
-    }
-  }
-
-  function goHomeFromSecurity() {
-    closeSecurityFeedback();
-    closeSecurityComplete();
-    show("home");
-  }
-
-  function makeIntro() {
-    const name = $("introName").value.trim();
-    const grade = $("introGrade").value;
-    const region = $("introRegion").value.trim();
-    const favorite = favoriteChoice;
-    const strength = strengthChoice;
-    const introRequest = $("introRequest").value.trim();
-    if (!name) {
-      $("introFormStatus").textContent = "이름 또는 별명을 써 주세요.";
-      $("introName").focus();
-      return;
-    }
-    const information = [`별명 또는 이름: ${name}`];
-    if (grade) information.push(`학년: ${grade}`);
-    if (favorite) information.push(`좋아하는 것: ${favorite}`);
-    if (strength) information.push(`잘하는 일: ${strength}`);
-    if (introRequest) information.push(`추가 부탁: ${introRequest}`);
-    $("introText").value = [
-      "다음 정보를 이용하여 고등학생의 자기소개를 만들어 주세요.",
-      "쉬운 말과 짧은 문장으로 공백을 포함하여 정확히 300자로 작성해 주세요.",
-      "답변하기 전에 글자 수를 확인하고, 300자보다 짧거나 길면 내용을 조정해 주세요.",
-      "학생이 입력하지 않은 내용은 새로 만들지 마세요.",
-      "학생을 존중하는 표현을 사용하고, 과장하거나 어린아이처럼 표현하지 마세요.",
-      "자기소개 문장만 답해 주세요.",
-      "",
-      ...information,
-    ].join("\n");
-    const sentences = [`안녕하세요. 저는 ${name}입니다.`];
-    if (grade) sentences.push(`저는 ${grade}입니다.`);
-    if (region) sentences.push(`저는 ${region}에 살고 있습니다.`);
-    if (favorite) sentences.push(`제가 좋아하는 것은 ${favorite}입니다.`);
-    if (strength) sentences.push(`제가 잘하는 일은 ${strength}입니다.`);
-    $("fallbackIntroText").value = sentences.join(" ");
-    $("introFormStatus").textContent = "";
-    $("introCopyStatus").textContent = "";
-    show("introResult");
-  }
-
-  function speakerSteps() {
-    const byId = (id) => cfg.steps.find((item) => item.id === id);
-    return [
-      {
-        ...byId("character"),
-        title: "1. 캐릭터를 골라요",
-        help: "금쪽이 질문지에 들어갈 나의 캐릭터를 하나 골라요.",
-      },
-      {
-        ...byId("activity"),
-        title: "2. 내가 재미있어 하는 일은 무엇인가요?",
-        help: "해보면 재미있을 것 같은 일을 하나 골라요.",
-      },
-      {
-        ...byId("place"),
-        title: "3. 내가 좋아하는 장소는 어디인가요?",
-        help: "가보고 싶거나 편안한 장소를 하나 골라요.",
-      },
-      {
-        ...byId("futureMood"),
-        title: "4. 나는 이런 표정을 좋아해요",
-        help: "내 마음과 가까운 표정을 하나 골라요.",
-      },
-    ];
-  }
-
-  function currentSteps() {
-    return activeMode === "speaker" ? speakerSteps() : cfg.steps;
-  }
-
-  function currentAnswers() {
-    return activeMode === "speaker" ? speakerAnswers : answers;
-  }
+  function currentSteps() { return cfg.steps; }
+  function currentAnswers() { return answers; }
 
   function step() {
     return currentSteps()[stepIndex];
@@ -382,7 +233,7 @@
     $("questionHelp").textContent = current.help;
     $("progressText").textContent = `${stepIndex + 1} / ${steps.length}`;
     $("progressBar").style.width = `${((stepIndex + 1) / steps.length) * 100}%`;
-    $("skipButton").classList.toggle("hidden", activeMode === "speaker");
+    $("skipButton").classList.remove("hidden");
     const host = $("options");
     host.innerHTML = "";
     if (current.type === "text") {
@@ -414,9 +265,7 @@
       $("nextButton").disabled = false;
       $("nextButton").textContent =
         stepIndex === steps.length - 1
-          ? activeMode === "speaker"
-            ? "질문지 만들기"
-            : "AI 문장 만들기"
+          ? "AI 문장 만들기"
           : "다음";
       return;
     }
@@ -437,9 +286,7 @@
     $("nextButton").disabled = !answerSet[current.id];
     $("nextButton").textContent =
       stepIndex === steps.length - 1
-        ? activeMode === "speaker"
-          ? "질문지 만들기"
-          : "AI 문장 만들기"
+        ? "AI 문장 만들기"
         : "다음";
   }
 
@@ -450,53 +297,6 @@
       return chosen(item)?.prompt || fallback[id];
     };
     return `${value("currentState")}, 미래의 나를 표현해 주세요. ${value("character")}가 ${value("place")}에서 ${value("activity")} 모습입니다. ${value("futureMood")}으로 표현하고, ${value("style")} 스타일로 만들어 주세요. 고등학생에게 알맞고 존중감 있게 표현하며, 배경은 단순하게 해 주세요. 그림 안에 글자, 로고, 워터마크는 넣지 마세요. 사진 1:1로 만들어주세요`;
-  }
-
-  function makeSpeakerQuestionSet(source = answers) {
-    const activity = source.activity;
-    const place = source.place;
-    const sets = cfg.speakerQuestionSets || {};
-    return (
-      sets[activity] ||
-      sets[place] ||
-      cfg.defaultSpeakerQuestionSet || {
-        job: "미래의 직업",
-        questions: [],
-      }
-    );
-  }
-
-  function labelFrom(id, source = speakerAnswers) {
-    const item = speakerSteps().find((candidate) => candidate.id === id);
-    return chosen(item, source)?.label || "";
-  }
-
-  function makeSpeakerOnlyText() {
-    const speaker = makeSpeakerQuestionSet(speakerAnswers);
-    const activity = labelFrom("activity");
-    const place = labelFrom("place");
-    return [
-      `1. ${activity || speaker.job}을(를) 좋아하면 어떤 직업을 알아볼 수 있어?`,
-      `2. ${speaker.job}은 어떤 일을 해?`,
-      `3. ${place || "이 장소"}에서 할 수 있는 쉬운 일은 뭐야?`,
-      `4. ${speaker.job} 일을 하려면 무엇을 연습하면 좋아?`,
-      "5. 오늘 내가 5분 동안 해볼 수 있는 작은 활동을 알려줘.",
-    ].join("\n");
-  }
-
-  function showSpeakerResult() {
-    const selected = speakerSteps()
-      .map((item) => ({ item, option: chosen(item, speakerAnswers) }))
-      .filter((entry) => entry.option);
-    $("speakerSummary").innerHTML = selected
-      .map(
-        (entry) =>
-          `<div class="summary-item"><img src="${html(entry.option.image)}" alt=""><strong>${html(entry.option.label)}</strong></div>`,
-      )
-      .join("");
-    $("speakerText").value = makeSpeakerOnlyText();
-    $("speakerCopyStatus").textContent = "";
-    show("speakerResult");
   }
 
   function showFutureResult() {
@@ -520,8 +320,7 @@
     if (stepIndex < steps.length - 1) {
       stepIndex += 1;
       renderStep();
-    } else if (activeMode === "speaker") showSpeakerResult();
-    else showFutureResult();
+    } else showFutureResult();
   }
 
   function skipStep() {
@@ -530,8 +329,7 @@
     if (stepIndex < steps.length - 1) {
       stepIndex += 1;
       renderStep();
-    } else if (activeMode === "speaker") showSpeakerResult();
-    else showFutureResult();
+    } else showFutureResult();
   }
 
   function importFirst(file) {
@@ -558,14 +356,9 @@
     reader.readAsText(file);
   }
 
-  $("introModeButton").onclick = () => show("introForm");
+  $("introModeButton").onclick = () => { show("introForm"); window.introBuilder.start(); };
   $("futureModeButton").onclick = () => show("futureWelcome");
-  $("speakerModeButton").onclick = () => {
-    activeMode = "speaker";
-    stepIndex = 0;
-    show("picker");
-    renderStep();
-  };
+  $("gameMakerModeButton").onclick = () => { show("gameMaker"); window.gameMaker.start(); };
   $("copyPracticeModeButton").onclick = () => {
     practiceIndex = 0;
     show("copyPractice");
@@ -575,51 +368,7 @@
     show("securityTest");
     startSecurityGame();
   };
-  $("homeButton").onclick = () => show("home");
-  $("makeIntroButton").onclick = makeIntro;
-  $("editIntroButton").onclick = () => show("introForm");
-  $("copyIntroButton").onclick = () => {
-    copyText(
-      $("introText").value,
-      "introCopyStatus",
-      "복사했어요! 필요하면 오른쪽의 뤼튼으로 이동을 눌러요.",
-    );
-  };
-  $("saveIntroButton").onclick = () =>
-    saveText($("introText").value, "생성형AI_자기소개_질문.txt");
-  $("copyFallbackButton").onclick = () =>
-    copyText(
-      $("fallbackIntroText").value,
-      "fallbackCopyStatus",
-      "복사했어요! 구글 홈페이지에 붙여넣으세요.",
-    );
-
-  $("favoriteChoices")
-    .querySelectorAll("button")
-    .forEach((button) => {
-      button.onclick = () => {
-        favoriteChoice = button.dataset.value;
-        $("favoriteChoices")
-          .querySelectorAll("button")
-          .forEach((item) =>
-            item.classList.toggle("selected", item === button),
-          );
-      };
-    });
-
-  $("strengthChoices")
-    .querySelectorAll("button")
-    .forEach((button) => {
-      button.onclick = () => {
-        strengthChoice = button.dataset.value;
-        $("strengthChoices")
-          .querySelectorAll("button")
-          .forEach((item) =>
-            item.classList.toggle("selected", item === button),
-          );
-      };
-    });
-
+  $("homeButton").onclick = () => { window.securityLearning.stop(); show("home"); };
   $("startButton").onclick = () => {
     activeMode = "future";
     stepIndex = 0;
@@ -650,20 +399,6 @@
     show("picker");
     renderStep();
   };
-  $("copySpeakerButton").onclick = () =>
-    copyText(
-      $("speakerText").value,
-      "speakerCopyStatus",
-      "복사했어요! 금쪽이 스피커에게 읽거나 붙여넣으세요.",
-    );
-  $("saveSpeakerButton").onclick = () =>
-    saveText($("speakerText").value, "금쪽이_스피커_질문지.txt");
-  $("restartSpeakerButton").onclick = () => {
-    activeMode = "speaker";
-    stepIndex = 0;
-    show("picker");
-    renderStep();
-  };
   document.addEventListener("selectionchange", () => {
     if (!$("copyPractice").classList.contains("hidden")) {
       checkPracticeSelection();
@@ -677,11 +412,6 @@
   $("modalPracticeRestartButton").onclick = restartPractice;
   $("modalPracticeHomeButton").onclick = goHomeFromPracticeComplete;
   $("modalPracticeCloseButton").onclick = closePracticeCompleteModal;
-  $("securityRestartButton").onclick = startSecurityGame;
-  $("securityFeedbackCloseButton").onclick =
-    closeSecurityFeedbackAndMaybeComplete;
-  $("securityCompleteRestartButton").onclick = startSecurityGame;
-  $("securityCompleteHomeButton").onclick = goHomeFromSecurity;
   if ($("importResult")) {
     $("importResult").onchange = (event) => {
       if (event.target.files[0]) importFirst(event.target.files[0]);

@@ -1,0 +1,154 @@
+/* Single workspace. Other activities keep their original layout. */
+body:has(#securityTest:not(.hidden)){background:#eef2f6;margin:0}
+body:has(#securityTest:not(.hidden)) header{height:52px;min-height:52px;padding:8px 24px;background:#fff;border-bottom:1px solid #d2dce6;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between}
+body:has(#securityTest:not(.hidden)) header .eyebrow{margin:0;font:600 18px/1.3 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;color:#294258}
+body:has(#securityTest:not(.hidden)) .home-button{margin:0;padding:7px 12px;min-height:36px;border:1px solid #9baebf;border-radius:7px;font:600 16px/1.2 sans-serif;color:#294258;background:white}
+body:has(#securityTest:not(.hidden)) main{margin:0;padding:0;max-width:none;width:100%}
+#securityTest{margin:0 auto;padding:16px 24px;max-width:1100px;width:100%;height:calc(100dvh - 52px);min-height:610px;border:0;box-shadow:none;border-radius:0;background:transparent;box-sizing:border-box;text-align:left}
+#securityApp{height:100%;color:#1d3449;font:18px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+#securityApp *{box-sizing:border-box}
+#securityApp button,#securityApp input{font:inherit}
+#securityApp button{cursor:pointer;box-shadow:none;letter-spacing:normal}
+#securityApp button:disabled{cursor:default;opacity:.55}
+#securityApp button:focus-visible,#securityApp input:focus-visible{outline:3px solid #0a7d90;outline-offset:3px}
+#securityApp .sp-shell{height:100%;display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto auto;gap:12px}
+#securityApp .sp-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#securityApp h2{margin:0;font:700 26px/1.3 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;color:#1d3449}
+#securityApp .sp-heading>span{color:#53697c;font-size:16px}
+#securityApp .sp-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#securityApp .sp-tabs button{border:1px solid #9fb1c1;border-radius:8px;background:#fff;min-height:48px;padding:8px;color:#2b465e;font-weight:650}
+#securityApp .sp-tabs [aria-current]{background:#23485e;color:white;border-color:#23485e}
+#securityApp .sp-guide{background:#e1eef0;border-radius:8px;display:flex;align-items:center;gap:14px;padding:12px 18px;min-height:60px}
+#securityApp .sp-guide>span{font-size:16px;font-weight:750;white-space:nowrap;color:#17616c}
+#securityApp .sp-guide p{margin:0;font-weight:650}
+#securityApp .sp-complete{background:#dfefe7}
+#securityApp .sp-workspace{min-height:0;display:flex;justify-content:center}
+#securityApp .sp-window{width:100%;max-width:760px;min-height:0;display:flex;flex-direction:column;border:1px solid #a8bacb;border-radius:12px;overflow:hidden;background:white;box-shadow:0 6px 18px #23485e0a}
+#securityApp .sp-window-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#253f56;color:#fff;padding:12px 20px;min-height:64px;font-weight:650;flex-shrink:0}
+#securityApp .sp-btn{border:1px solid #91a7ba;border-radius:7px;background:white;color:#25465d;padding:9px 15px;min-height:44px;font-weight:650;white-space:nowrap}
+#securityApp .sp-target{outline:3px solid #187d89;outline-offset:3px}
+#securityApp .sp-editor{padding:12px 22px;flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+#securityApp .sp-field{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:64px;border-bottom:1px solid #dce4ec}
+#securityApp .sp-erased{color:#57736d}
+#securityApp .sp-tick{padding-right:22px;color:#21695b}
+#securityApp .sp-prompt{padding:14px 0;line-height:1.7}
+#securityApp .sp-window-bottom{padding:12px 20px;border-top:1px solid #d5dfe8;min-height:62px;display:flex;align-items:center;justify-content:flex-end;font-size:16px;background:#f6f8fb;flex-shrink:0}
+#securityApp .sp-phone-body,#securityApp .sp-computer-body{flex:1;min-height:0;position:relative;padding:18px 22px;background:#f0f4f8;display:flex;flex-direction:column;justify-content:center;gap:14px}
+#securityApp .sp-bubble{padding:16px 20px;background:white;border:1px solid #d0dce7;border-radius:12px;max-width:500px}
+#securityApp .sp-bubble p{margin:0 0 10px}
+#securityApp .sp-link{color:#315d83;text-decoration:underline}
+#securityApp .sp-menu{background:white;border:1px solid #aabccc;border-radius:8px;padding:16px;box-shadow:0 8px 25px #253f5620;display:flex;align-items:center;justify-content:space-between;gap:14px}
+#securityApp .sp-inline-result{margin:0;padding:12px 16px;background:#e1efe8;color:#245d50;border-radius:6px}
+#securityApp .sp-memo{background:white;padding:20px;border:1px solid #b8c9d8;border-radius:8px}
+#securityApp .sp-memo p{margin:12px 0}
+#securityApp small{font-size:16px;color:#506779;line-height:1.4;display:block}
+#securityApp .sp-file{text-align:center;line-height:1.5}
+#securityApp .sp-file>span{display:block;font-size:44px;color:#456781;line-height:1.2}
+#securityApp .sp-file strong{display:block}
+#securityApp .sp-file p{margin:8px 0}
+#securityApp .sp-account{position:absolute;top:14px;right:18px;flex-direction:column;align-items:stretch;min-width:210px}
+#securityApp .sp-login{text-align:center}
+#securityApp .sp-login strong{font-size:24px}
+#securityApp .sp-login p{margin:4px 0 10px}
+#securityApp .sp-login div{padding:8px 14px;margin:8px auto;border:1px solid #c0cdd9;max-width:300px;text-align:left;background:white;color:#5d7080}
+#securityApp .sp-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-height:44px}
+#securityApp .sp-controls label{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:16px}
+#securityApp .sp-controls input{width:20px;height:20px;accent-color:#216573;margin:0}
+#securityApp .sp-tool{font-size:16px;padding:10px 14px;border:1px solid #a4b5c5;border-radius:7px;color:#2c4962;background:white;min-height:44px}
+#securityApp .sp-next{margin-left:auto;border:0;border-radius:7px;background:#23485e;color:white;padding:10px 16px;min-height:44px;font-size:16px}
+#securityApp .sp-footnote{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:14px;color:#52687b}
+#securityApp .sp-footnote button{border:0;background:transparent;text-decoration:underline;color:#36566e;font-size:14px;white-space:nowrap;padding:6px}
+#securityApp dialog{max-width:600px;max-height:85dvh;overflow:auto;border:1px solid #9eb3c5;border-radius:12px;padding:26px;color:#1d3449;font-size:18px}
+#securityApp dialog::backdrop{background:#17304788}
+#securityApp dialog button{min-height:44px;background:#23485e;color:white;border:0;border-radius:6px;padding:8px 22px}
+#securityModeButton{background:#edf5f6;border-color:#95b8be;color:#1b485e}
+@media(min-width:850px){#securityApp .sp-window{max-width:760px}#securityApp .sp-controls{max-width:760px;width:100%;margin:auto}}
+@media(max-width:600px){body:has(#securityTest:not(.hidden)) header{height:44px;min-height:44px;padding:5px 14px}body:has(#securityTest:not(.hidden)) header .eyebrow{font-size:16px}body:has(#securityTest:not(.hidden)) .home-button{font-size:14px;min-height:32px}#securityTest{height:calc(100dvh - 44px);min-height:650px;padding:10px 12px}#securityApp{font-size:16px}#securityApp h2{font-size:22px}#securityApp .sp-heading>span{display:none}#securityApp .sp-shell{gap:9px}#securityApp .sp-tabs{gap:6px}#securityApp .sp-tabs button{min-height:44px;font-size:16px}#securityApp .sp-guide{padding:10px 12px;gap:10px;min-height:58px}#securityApp .sp-guide>span{font-size:14px}#securityApp .sp-window-bar{padding:10px 14px;min-height:58px}#securityApp .sp-editor{padding:8px 14px}#securityApp .sp-field{min-height:62px}#securityApp .sp-field span{font-size:16px}#securityApp .sp-btn{padding:8px 10px;font-size:16px}#securityApp .sp-window-bottom{padding:10px 14px;font-size:14px;min-height:60px}#securityApp .sp-phone-body,#securityApp .sp-computer-body{padding:12px 14px;gap:10px}#securityApp .sp-bubble{padding:14px}#securityApp .sp-memo{padding:14px}#securityApp .sp-controls{gap:6px}#securityApp .sp-tool{padding:8px 10px}#securityApp .sp-next{padding:8px 10px}#securityApp .sp-footnote{font-size:14px;line-height:1.3}#securityApp .sp-footnote span{max-width:270px}#securityApp small{font-size:14px}}
+@media(prefers-reduced-motion:reduce){#securityApp *{scroll-behavior:auto}}
+#securityApp .sa-shell{grid-template-rows:auto auto auto minmax(0,1fr) auto auto}
+#securityApp .sa-tabs{grid-template-columns:1fr 1fr}
+#securityApp .sa-compose{flex:1;min-height:0;padding:20px 24px;display:flex;flex-direction:column;gap:12px}
+#securityApp .sa-compose label{font-weight:650}
+#securityApp textarea{width:100%;flex:1;min-height:110px;resize:none;border:2px solid #91a8bc;border-radius:8px;padding:16px;font:inherit;color:#1d3449;background:white;line-height:1.7}
+#securityApp textarea:focus{outline:3px solid #127b8b;outline-offset:2px}
+#securityApp textarea::placeholder{color:#687c8c}
+#securityApp .sa-compose p{font-size:16px;color:#52687b;margin:0;line-height:1.5}
+#securityApp .sa-status{min-height:46px;padding:9px 14px;border-radius:7px;background:#e1eef0;font-size:16px;line-height:1.5}
+#securityApp .sa-coupon{display:block;background:#23485e;color:white;text-decoration:none;text-align:center;border-radius:7px;padding:13px 20px;margin-top:18px;min-height:48px;font-weight:700}
+#securityApp .sa-caption{font-size:16px;margin:0;color:#52687b}
+#securityApp #saAlarm{width:calc(100% - 36px);max-width:520px;border:2px solid #bb7b26;border-radius:16px;text-align:center;padding:28px;color:#263c50;background:white}
+#securityApp #saAlarm::backdrop{background:#142b4099}
+#securityApp .sa-alarm-mark{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#fff0da;color:#89500d;font:750 36px/1 sans-serif;margin:0 auto 12px}
+#securityApp .sa-alarm-label{font-size:16px;color:#87500f;font-weight:700;margin:6px 0}
+#securityApp #saAlarm h3{font:750 25px/1.4 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;margin:10px 0 18px}
+#securityApp #saAlarmText{font-size:18px;line-height:1.7;text-align:left}
+#securityApp .sa-alarm-actions{display:flex;flex-direction:column;gap:12px;margin-top:24px}
+#securityApp .sa-alarm-actions button{min-height:50px;font-size:18px;font-weight:650}
+#securityApp .sa-alarm-actions button+button{background:white;color:#29465f;border:1px solid #99adbf}
+@media(max-width:600px){#securityApp .sa-compose{padding:14px;gap:10px}#securityApp .sa-compose p{font-size:14px}#securityApp textarea{padding:12px}#securityApp .sa-status{font-size:16px}#securityApp #saAlarm{padding:22px}#securityApp #saAlarm h3{font-size:22px}#securityApp #saAlarmText{font-size:17px}}
+#securityApp .sa-examples{font-size:16px;color:#52687b;line-height:1.4}
+#securityApp .sa-examples>span{display:block;margin-bottom:8px}
+#securityApp .sa-example-buttons{display:flex;gap:8px;flex-wrap:wrap}
+#securityApp .sa-example-buttons button{border:1px solid #91a8bc;background:#edf4fa;border-radius:7px;padding:8px 12px;min-height:44px;color:#29465f;font-size:16px;font-weight:650}
+#securityApp .sa-examples small{font-size:14px;margin-top:6px}
+#securityApp .sa-compose{gap:10px;padding:14px 20px}
+#securityApp textarea{min-height:84px}
+@media(max-height:780px){#securityApp .sa-shell{gap:8px}#securityApp .sa-compose{padding:10px 16px;gap:8px}#securityApp .sa-examples>span{font-size:14px}#securityApp .sa-window-bar{min-height:50px}#securityApp .sa-examples small{display:none}}
+@media(max-width:420px){#securityApp .sa-example-buttons{gap:6px}#securityApp .sa-example-buttons button{padding:8px 9px}}
+#securityTest{height:auto;min-height:0;max-width:1140px}
+#securityApp{height:auto}
+#securityApp .sv-head{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:20px;flex-wrap:wrap}
+#securityApp .sv-head nav{display:flex;gap:8px}
+#securityApp button,#securityApp .sv-message a{min-height:46px;padding:10px 15px;border:1px solid #9eb3c5;border-radius:8px;background:white;color:#29485e;font:inherit;cursor:pointer}
+#securityApp button[aria-pressed=true],#securityApp #svCheck{background:#254c65;color:white}
+#securityApp .sv-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#securityApp .sv-input-panel{background:white;border:2px solid #d0dbe5;border-radius:14px;padding:22px}
+#securityApp h3{font:700 23px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;margin:0 0 14px}
+#securityApp fieldset{margin:0 0 14px;border:0;padding:0;font-size:16px}
+#securityApp legend{font-weight:650;margin-bottom:8px}
+#securityApp fieldset label{display:inline-flex;align-items:center;gap:6px;margin-right:12px;margin-bottom:6px}
+#securityApp input[type=radio]{accent-color:#237f81;width:20px;height:20px}
+#securityApp .sv-label{display:block;font-weight:650;margin-bottom:8px}
+#securityApp #svText{min-height:170px;height:190px;resize:vertical;font:inherit}
+#securityApp .sv-buttons{display:flex;gap:10px;margin-top:14px}
+#securityApp .sv-note{font-size:14px;color:#587082;margin-top:14px}
+#securityApp .sv-board{border:3px solid #a7bdcd;background:#f0f5f9;border-radius:16px;padding:24px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:380px}
+#securityApp .sv-symbol{width:76px;height:76px;border-radius:50%;background:#dce8f1;color:#385a73;display:grid;place-items:center;font-size:46px;font-weight:800;margin-bottom:14px}
+#securityApp .sv-board h3{font-size:30px;margin:0 0 10px}
+#securityApp .sv-board>p{font-size:17px;margin:0 0 16px}
+#securityApp .sv-board.danger{background:#fff3f3;border-color:#a83f51;color:#93364a}
+#securityApp .danger .sv-symbol{background:#a83f51;color:white}
+#securityApp .sv-board.caution{background:#fff8e9;border-color:#b48832;color:#805b17}
+#securityApp .caution .sv-symbol{background:#e8c476;color:#624b1a}
+#securityApp .sv-board.clear{background:#eaf7f2;border-color:#28856d;color:#206650}
+#securityApp .clear .sv-symbol{background:#28856d;color:white}
+#securityApp .sv-reason{text-align:left;border:1px solid currentColor;background:white;border-radius:10px;padding:12px 15px;margin-top:10px;width:100%;font-size:16px}
+#securityApp .sv-reason strong{display:inline-block;font-size:16px}
+#securityApp .sv-reason p{margin:4px 0 0;color:#29485e}
+#securityApp .sv-examples{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+#securityApp .sv-examples>span{width:100%;font-size:16px;color:#526e80}
+#securityApp .sv-examples button{font-size:16px;flex:1;white-space:nowrap}
+#securityApp .sv-message{background:#f0f5fa;padding:22px;border-radius:12px;margin:18px 0}
+#securityApp .sv-message a{display:block;text-align:center;background:#254c65;color:white;text-decoration:none;margin:20px 0}
+#securityApp .sv-message small{font-size:14px}
+@media(max-width:700px){#securityApp .sv-layout{grid-template-columns:1fr}#securityApp .sv-board{min-height:270px;padding:20px}#securityApp .sv-board h3{font-size:25px}#securityApp .sv-head h2{font-size:24px}#securityApp .sv-input-panel{padding:16px}}
+#securityApp .sms-phone{max-width:350px;margin:14px auto 0;border:7px solid #283748;border-radius:32px;overflow:hidden;background:#f7f8fa;box-shadow:0 8px 20px #203b5215;color:#243344;font-size:16px}
+#securityApp .sms-status{display:flex;justify-content:space-between;padding:10px 18px 5px;font-size:13px;font-weight:700;background:white}
+#securityApp .sms-header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #dfe4e9;background:white;gap:10px}
+#securityApp .sms-header>span{font-size:28px;color:#516c88}
+#securityApp .sms-header>div{text-align:center}
+#securityApp .sms-header strong{font-size:17px}
+#securityApp .sms-header small{font-size:13px;margin-top:2px;color:#617080}
+#securityApp .sms-conversation{padding:12px 14px 16px}
+#securityApp .sms-date{text-align:center;font-size:12px;color:#6d7985;margin:0 0 14px}
+#securityApp .sms-bubble{position:relative;background:#e7ebef;border-radius:16px 16px 16px 4px;padding:16px;line-height:1.65;max-width:278px;font-size:16px}
+#securityApp .sms-bubble strong{display:block;margin-top:5px;font-size:17px}
+#securityApp .sms-web{font-size:14px;color:#63717e}
+#securityApp .sms-bubble p{margin:12px 0}
+#securityApp .sms-bubble a{display:block;color:#1b609f;text-decoration:underline;overflow-wrap:anywhere;font-size:16px;padding:8px 0;min-height:44px}
+#securityApp .sms-bubble .sms-urgent{margin-bottom:0;font-size:15px}
+#securityApp .sms-time{font-size:12px;color:#6d7985;margin:6px 0 0 5px}
+#securityApp .sms-compose{display:flex;align-items:center;gap:10px;background:white;border-top:1px solid #e0e5ea;padding:10px 12px;color:#85919e;font-size:22px}
+#securityApp .sms-placeholder{flex:1;border:1px solid #d3dbe2;border-radius:22px;font-size:14px;padding:7px 12px}
+#securityApp .sms-home{width:90px;height:4px;border-radius:4px;background:#253748;margin:8px auto}
+#securityApp .sms-training{font-size:14px;color:#526b7f;margin:14px 0}

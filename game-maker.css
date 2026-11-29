@@ -1,0 +1,45 @@
+#gameMaker{width:calc(100% - 32px);max-width:1200px;margin:24px auto 40px;padding:28px;background:#f5f8fc;border:1px solid #cbd7e3;border-radius:18px;box-shadow:none;text-align:left;color:#203b52}
+#gameMakerApp{font:18px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+#gameMakerApp *{box-sizing:border-box}
+#gameMakerApp h2,#gameMakerApp h3{font-family:inherit;color:#203b52;letter-spacing:-.02em}
+#gameMakerApp h2{font-size:32px;margin:4px 0 8px}
+#gameMakerApp h3{font-size:23px;margin:0 0 6px}
+#gameMakerApp p{margin:6px 0}
+#gameMakerApp button,#gameMakerApp a,#gameMakerApp textarea{font-family:inherit}
+#gameMakerApp button{cursor:pointer;box-shadow:none}
+#gameMakerApp button:focus-visible,#gameMakerApp a:focus-visible,#gameMakerApp summary:focus-visible,#gameMakerApp textarea:focus-visible{outline:3px solid #087f91;outline-offset:4px}
+#gameMakerApp .gm-header{display:flex;gap:24px;justify-content:space-between;align-items:center}
+#gameMakerApp .gm-eyebrow{font-size:16px;font-weight:650;color:#246d77}
+#gameMakerApp .gm-canvas{background:#244d68;color:#fff;min-height:54px;border-radius:9px;padding:14px 20px;text-decoration:none;font-weight:650;white-space:nowrap}
+#gameMakerApp .gm-guide{display:flex;gap:16px;flex-wrap:wrap;margin:24px 0 12px;padding:16px 20px;background:#e3eef5;border-radius:10px;font-size:17px}
+#gameMakerApp .gm-guide span{border-left:1px solid #9fb7ca;padding-left:16px}
+#gameMakerApp .gm-small{font-size:16px;color:#51687a}
+#gameMakerApp .gm-status{padding:12px 16px;margin:16px 0 22px;background:white;border:1px solid #cbd7e3;border-radius:8px;font-size:16px}
+#gameMakerApp .gm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+#gameMakerApp .gm-card{border:1px solid #c4d2df;background:#fff;border-radius:14px;overflow:hidden}
+#gameMakerApp .gm-preview-button{display:block;padding:0;width:100%;border:0;background:#e7eff6;color:#35566f;text-align:left;border-radius:0}
+#gameMakerApp .gm-preview-button img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:contain}
+#gameMakerApp .gm-preview-button span{display:block;font-size:14px;padding:7px 14px;text-align:right}
+#gameMakerApp .gm-card-body{padding:20px}
+#gameMakerApp .gm-card-body>p{font-size:17px}
+#gameMakerApp .gm-control{font-size:15px!important;color:#536b7f;margin:10px 0!important}
+#gameMakerApp .gm-copy{display:block;width:100%;min-height:52px;border:0;border-radius:8px;background:#236878;color:#fff;font-size:17px;font-weight:700;padding:12px;margin-top:16px}
+#gameMakerApp .gm-copy:disabled{opacity:.6;cursor:wait}
+#gameMakerApp .gm-card-status{font-size:15px!important;color:#245b5f}
+#gameMakerApp details{font-size:16px;margin-top:14px;border-top:1px solid #dce4ec;padding-top:12px}
+#gameMakerApp summary{cursor:pointer;color:#3e5c74}
+#gameMakerApp textarea{display:block;resize:vertical;width:100%;margin-top:12px;padding:12px;font-size:16px;line-height:1.6;border:1px solid #a4b8c9;border-radius:6px;background:#f5f8fb;color:#203b52}
+#gameMakerApp details p{font-size:14px}
+#gameMakerApp dialog{max-width:900px;width:calc(100% - 32px);max-height:90dvh;overflow:auto;border:1px solid #8da8bc;border-radius:14px;padding:22px;background:white;text-align:left;color:#203b52}
+#gameMakerApp dialog::backdrop{background:#163048aa}
+#gameMakerApp dialog img{width:100%;height:auto;max-height:65dvh;object-fit:contain;display:block}
+#gameMakerApp dialog p{font-size:16px}
+#gameMakerApp dialog button{min-height:48px;border:0;border-radius:8px;padding:10px 24px;background:#244d68;color:white;font-size:18px}
+#gameMakerModeButton{background:#e8effa;border-color:#adc0dc;color:#294b71}
+@media(max-width:1000px){#gameMakerApp .gm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#gameMakerApp .gm-header{align-items:start;flex-direction:column}}
+@media(max-width:600px){#gameMaker{width:calc(100% - 20px);padding:18px;margin:16px auto}#gameMakerApp h2{font-size:27px}#gameMakerApp .gm-grid{grid-template-columns:1fr}#gameMakerApp .gm-canvas{width:100%;text-align:center;white-space:normal}#gameMakerApp .gm-guide{gap:8px;padding:12px 14px;flex-direction:column}#gameMakerApp .gm-guide span{border-left:0;padding-left:0}#gameMakerApp .gm-card-body{padding:18px}}
+body:has(#gameMaker:not(.hidden)){background:#eef2f6}
+body:has(#gameMaker:not(.hidden)) header{height:52px;min-height:52px;padding:8px 24px;box-sizing:border-box;background:white;border-bottom:1px solid #d2dce6;display:flex;align-items:center;justify-content:space-between}
+body:has(#gameMaker:not(.hidden)) header .eyebrow{font:600 18px/1.3 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;margin:0;color:#294258}
+body:has(#gameMaker:not(.hidden)) .home-button{margin:0;min-height:36px;padding:7px 12px;border:1px solid #9baebf;border-radius:7px;font:600 16px/1.2 sans-serif;background:white;color:#294258}
+body:has(#gameMaker:not(.hidden)) main{padding:0;max-width:none;width:100%;margin:0}
