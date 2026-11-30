@@ -1,47 +1,504 @@
-#introForm{max-width:960px;margin:20px auto;padding:28px;background:white;border:1px solid #c2d2df;border-radius:16px;text-align:left;color:#203c52}
-#introBuilder{font:18px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif}
-#introBuilder h2,#introBuilder h3{font-family:inherit;color:#203c52;margin:12px 0;font-size:28px;line-height:1.5}
-#introBuilder .ib-top{display:flex;justify-content:space-between;align-items:center}
-#introBuilder progress{width:100%;height:10px;accent-color:#177f83}
-#introBuilder .ib-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
-#introBuilder button,#introBuilder select,#introBuilder textarea{font:inherit;box-sizing:border-box}
-#introBuilder button,#introBuilder a{min-height:52px;border:1px solid #9db3c5;border-radius:9px;background:white;color:#284c63;padding:12px 18px;cursor:pointer;text-decoration:none;display:inline-flex;justify-content:center;align-items:center}
-#introBuilder button[aria-pressed=true]{background:#ddf1ed;border:3px solid #187d7e;font-weight:700}
-#introBuilder .ib-primary{background:#1d6574;color:white;border-color:#1d6574}
-#introBuilder .ib-label{display:block;font-weight:650;margin:18px 0 8px}
-#introBuilder textarea{display:block;width:100%;padding:14px;border:1px solid #9db3c5;border-radius:8px;resize:vertical;color:#203c52;background:#f7fafc}
-#introBuilder .ib-nav,#introBuilder .ib-result-actions,#introBuilder .ib-examples{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
-#introBuilder .ib-nav>*{flex:1}
-#introBuilder .ib-note{font-size:14px;color:#526e80}
-#introBuilder .ib-context{background:#e5f1f3;padding:12px;border-radius:8px}
-#introBuilder button:disabled{opacity:.45;cursor:default}
-#introBuilder button:focus-visible,#introBuilder a:focus-visible,#introBuilder textarea:focus-visible{outline:3px solid #078495;outline-offset:3px}
-#introBuilder .ib-examples button{font-size:16px}
-#introBuilder select{padding:10px;border:1px solid #9db3c5;background:white;border-radius:8px;min-height:48px}
-@media(max-width:600px){#introForm{padding:18px;margin:12px}#introBuilder h3{font-size:24px}#introBuilder .ib-options{grid-template-columns:1fr}#introBuilder .ib-result-actions>*{width:100%}}
-#introBuilder .ib-options{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-#introBuilder .ib-options button{display:flex;flex-direction:column;gap:8px;padding:12px;background:#fff;border:2px solid #b3c7d5;min-height:200px;position:relative}
-#introBuilder .ib-options button img{width:100%;height:130px;object-fit:contain;border-radius:12px}
-#introBuilder .ib-options button span{font-size:20px;font-weight:700;line-height:1.4}
-#introBuilder .ib-options button small{font-size:14px;color:#526c7c}
-#introBuilder .ib-options button[aria-pressed=true]{border:3px solid #147d7c;background:#e6f5f0}
-#introBuilder .ib-options button[aria-pressed=true] small{color:#13695b;font-weight:700}
-#introBuilder .ib-custom{margin:18px 0;background:#f2f6fa;border:1px solid #c2d2df;padding:14px;border-radius:8px}
-#introBuilder summary{cursor:pointer;font-size:18px;font-weight:650}
-#introBuilder .ib-input-illustration{display:block;width:180px;height:130px;object-fit:contain;margin:12px auto}
-@media(max-width:700px){#introBuilder .ib-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#introBuilder .ib-options button{min-height:175px;padding:8px}#introBuilder .ib-options button img{height:105px}#introBuilder .ib-options button span{font-size:18px}}
+#introForm {
+  box-sizing: border-box;
+  width: min(1200px, 96%);
+  max-width: 1200px;
+  margin: 12px auto;
+  padding: 20px 28px;
+  background: #fff;
+  border: 1px solid #d5dce0;
+  border-radius: 16px;
+  text-align: left;
+  color: #101d3b;
+}
+#introBuilder {
+  font:
+    20px/1.45 -apple-system,
+    BlinkMacSystemFont,
+    "Apple SD Gothic Neo",
+    sans-serif;
+}
+#introBuilder * {
+  box-sizing: border-box;
+}
+#introBuilder .ib-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #d5dce0;
+  padding-bottom: 10px;
+  margin-bottom: 16px;
+  gap: 16px;
+}
+#introBuilder h2 {
+  font-family: inherit;
+  font-size: 24px;
+  font-weight: 750;
+  line-height: 1.3;
+  margin: 0;
+  color: #101d3b;
+}
+#introBuilder .ib-top > span {
+  font-size: 24px;
+  font-weight: 750;
+  white-space: nowrap;
+  color: #008878;
+}
+#introBuilder h3 {
+  font:
+    800 clamp(28px, 3.2vw, 44px)/1.25 -apple-system,
+    BlinkMacSystemFont,
+    "Apple SD Gothic Neo",
+    sans-serif;
+  color: #101d3b;
+  margin: 0 0 8px;
+}
+#introBuilder .ib-instruction {
+  margin: 0 0 18px;
+  font-size: 22px;
+}
+#introBuilder button,
+#introBuilder textarea,
+#introBuilder select,
+#introBuilder a {
+  font: inherit;
+}
+#introBuilder button,
+#introBuilder a {
+  min-height: 56px;
+  border: 2px solid #aebbc5;
+  border-radius: 12px;
+  background: #fff;
+  color: #101d3b;
+  cursor: pointer;
+  padding: 10px 20px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+#introBuilder .ib-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+#introBuilder .ib-options button {
+  padding: 0 0 10px;
+  overflow: hidden;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 4px;
+  border: 3px solid #d1d5da;
+  position: relative;
+}
+#introBuilder .ib-options img {
+  width: 100%;
+  height: clamp(130px, 23vh, 240px);
+  object-fit: cover;
+  background: #edf1f3;
+}
+#introBuilder .ib-options span {
+  font-size: clamp(22px, 2.4vw, 32px);
+  font-weight: 750;
+  padding: 4px 8px;
+  line-height: 1.2;
+}
+#introBuilder .ib-options small {
+  font-size: 17px;
+  line-height: 1.3;
+  color: #596779;
+}
+#introBuilder .ib-options button[aria-pressed="true"] {
+  border-color: #008c7c;
+  background: #edfaf6;
+  box-shadow: 0 0 0 2px #008c7c;
+}
+#introBuilder .ib-options button[aria-pressed="true"] small {
+  color: #007d6c;
+  font-weight: 750;
+}
+#introBuilder .ib-custom {
+  margin: 12px auto;
+  max-width: 600px;
+  text-align: center;
+}
+#introBuilder summary {
+  cursor: pointer;
+  font-weight: 650;
+  padding: 8px 18px;
+}
+#introBuilder .ib-custom summary {
+  display: list-item;
+  border: 2px solid #aebbc5;
+  border-radius: 10px;
+  list-style-position: inside;
+  min-height: 48px;
+}
+#introBuilder .ib-label {
+  display: block;
+  font-size: 18px;
+  font-weight: 650;
+  margin: 10px 0 6px;
+  text-align: left;
+}
+#introBuilder textarea {
+  width: 100%;
+  display: block;
+  padding: 14px;
+  border: 2px solid #aebbc5;
+  border-radius: 10px;
+  resize: vertical;
+  color: #101d3b;
+  background: #fff;
+  font-size: 24px;
+  min-height: 64px;
+}
+#introBuilder .ib-preview {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: #e1f3ef;
+  border-radius: 14px;
+  padding: 16px 22px;
+  margin-top: 18px;
+  min-height: 88px;
+}
+#introBuilder .ib-preview > span {
+  font-size: 18px;
+  font-weight: 700;
+  border-right: 1px solid #83b8af;
+  padding-right: 20px;
+  flex-shrink: 0;
+}
+#introBuilder .ib-preview p {
+  margin: 0;
+  font-size: clamp(23px, 2.4vw, 34px);
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+#introBuilder .ib-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px;
+  margin-top: 18px;
+}
+#introBuilder .ib-nav button {
+  font-size: 25px;
+  font-weight: 700;
+}
+#introBuilder #ibSkip {
+  border-color: transparent;
+  color: #52617c;
+  font-size: 20px;
+}
+#introBuilder .ib-primary {
+  background: #008878;
+  border-color: #008878;
+  color: white;
+  font-weight: 700;
+}
+#introBuilder button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+#introBuilder :is(button, a, textarea, select, summary):focus-visible {
+  outline: 3px solid #135cbe;
+  outline-offset: 4px;
+}
+#introBuilder .ib-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0;
+}
+#introBuilder .ib-examples button {
+  font-size: 18px;
+  text-align: left;
+}
+#introBuilder .ib-finished {
+  background: #edf8f5;
+  border-radius: 14px;
+  padding: 18px 24px;
+  margin: 20px 0;
+  font-size: 25px;
+}
+#introBuilder .ib-finished p {
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+#introBuilder .ib-result-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+#introBuilder .ib-result-actions > * {
+  flex: 1;
+  white-space: nowrap;
+}
+#introBuilder .ib-prompt-details {
+  margin-top: 24px;
+  border-top: 1px solid #d5dce0;
+  padding-top: 12px;
+}
+#introBuilder select {
+  min-height: 50px;
+  padding: 8px;
+  margin-bottom: 12px;
+}
+#introBuilder #ibPrompt {
+  font-size: 18px;
+}
+@media (max-width: 650px) {
+  #introForm {
+    padding: 16px;
+    width: 98%;
+    margin: 8px auto;
+  }
+  #introBuilder .ib-options {
+    gap: 8px;
+  }
+  #introBuilder .ib-options img {
+    height: clamp(100px, 21vh, 160px);
+  }
+  #introBuilder .ib-options span {
+    font-size: 20px;
+  }
+  #introBuilder .ib-options small {
+    font-size: 14px;
+  }
+  #introBuilder .ib-preview {
+    display: block;
+    padding: 12px 16px;
+  }
+  #introBuilder .ib-preview > span {
+    display: block;
+    border: 0;
+    padding: 0;
+    margin-bottom: 6px;
+    font-size: 16px;
+  }
+  #introBuilder .ib-nav {
+    gap: 8px;
+  }
+  #introBuilder .ib-nav button {
+    padding: 8px;
+    font-size: 21px;
+  }
+  #introBuilder h2 {
+    font-size: 21px;
+  }
+  #introBuilder .ib-instruction {
+    font-size: 19px;
+  }
+  #introBuilder .ib-result-actions > * {
+    flex-basis: 100%;
+  }
+}
+@media (max-height: 750px) and (min-width: 651px) {
+  #introForm {
+    padding: 14px 24px;
+    margin: 8px auto;
+  }
+  #introBuilder .ib-top {
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+  }
+  #introBuilder h3 {
+    font-size: 32px;
+  }
+  #introBuilder .ib-instruction {
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+  #introBuilder .ib-options img {
+    height: 19vh;
+  }
+  #introBuilder .ib-preview {
+    margin-top: 10px;
+    min-height: 70px;
+    padding: 10px 18px;
+  }
+  #introBuilder .ib-nav {
+    margin-top: 12px;
+  }
+  #introBuilder .ib-custom {
+    margin: 10px auto;
+  }
+}
+body:has(#introForm:not(.hidden)) > header {
+  padding: 10px 24px;
+  align-items: center;
+  background: white;
+  border-bottom: 1px solid #d5dce0;
+  box-shadow: none;
+}
+body:has(#introForm:not(.hidden)) > header .eyebrow {
+  font-size: 24px;
+  margin: 0;
+  color: #101d3b;
+}
+body:has(#introForm:not(.hidden)) > main {
+  max-width: 1280px;
+  padding: 10px 16px 16px;
+  min-height: 0;
+}
+body:has(#introForm:not(.hidden)) {
+  background: #f8fafb;
+}
+@media (max-width: 650px) {
+  body:has(#introForm:not(.hidden)) > main {
+    padding: 6px;
+  }
+  body:has(#introForm:not(.hidden)) > header {
+    padding: 8px 16px;
+  }
+  #introBuilder .ib-options img {
+    height: clamp(100px, 18vh, 160px);
+  }
+  #introBuilder .ib-top {
+    margin-bottom: 12px;
+  }
+  #introBuilder .ib-preview {
+    margin-top: 12px;
+  }
+  #introBuilder .ib-nav {
+    margin-top: 12px;
+  }
+}
+#introBuilder.ib-six .ib-options {
+  gap: 10px 14px;
+}
+#introBuilder.ib-six .ib-options img {
+  height: clamp(80px, 13vh, 145px);
+}
+#introBuilder.ib-six .ib-options button {
+  gap: 2px;
+  padding-bottom: 6px;
+}
+#introBuilder.ib-six .ib-options span {
+  font-size: clamp(19px, 1.8vw, 25px);
+  padding: 2px 6px;
+}
+#introBuilder.ib-six .ib-options small {
+  font-size: 15px;
+}
+#introBuilder.ib-six .ib-preview p {
+  font-size: clamp(20px, 2vw, 28px);
+}
+@media (max-width: 650px) {
+  #introBuilder.ib-six .ib-options {
+    gap: 8px;
+  }
+  #introBuilder.ib-six .ib-options img {
+    height: clamp(66px, 11vh, 110px);
+  }
+  #introBuilder.ib-six .ib-options span {
+    font-size: 18px;
+  }
+  #introBuilder.ib-six .ib-options small {
+    font-size: 13px;
+  }
+  #introBuilder.ib-six h3 {
+    font-size: 25px;
+  }
+  #introBuilder.ib-six .ib-instruction {
+    margin-bottom: 10px;
+  }
+  #introBuilder.ib-six .ib-preview {
+    padding: 10px 14px;
+  }
+}
+#introBuilder.ib-six .ib-options img {
+  object-fit: contain;
+  height: clamp(70px, 11vh, 130px);
+}
+#introBuilder.ib-six .ib-options {
+  gap: 8px 12px;
+}
+#introBuilder.ib-six .ib-top {
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+}
+#introBuilder.ib-six .ib-instruction {
+  margin-bottom: 10px;
+}
+#introBuilder.ib-six .ib-custom {
+  margin: 8px auto;
+}
+#introBuilder.ib-six .ib-preview {
+  padding: 10px 18px;
+  min-height: 64px;
+  margin-top: 10px;
+}
+#introBuilder.ib-six .ib-nav {
+  margin-top: 10px;
+}
+@media (max-width: 650px) {
+  #introBuilder.ib-six .ib-options img {
+    height: clamp(60px, 9vh, 100px);
+  }
+  #introBuilder.ib-six .ib-preview > span {
+    margin-bottom: 2px;
+  }
+}
+@media (max-height: 750px) {
+  #introBuilder.ib-six .ib-options img {
+    height: 60px;
+  }
+  #introBuilder.ib-six .ib-options span {
+    font-size: 21px;
+  }
+  #introBuilder.ib-six .ib-options small {
+    font-size: 14px;
+  }
+  #introBuilder.ib-six .ib-preview {
+    min-height: 54px;
+    padding: 8px 16px;
+  }
+  #introBuilder.ib-six .ib-options button {
+    padding-bottom: 4px;
+  }
+}
 
-#introBuilder .ib-options button{padding:0 0 12px;overflow:hidden;gap:10px}
-#introBuilder .ib-options button img{height:165px;object-fit:cover;border-radius:0;width:100%}
-#introBuilder .ib-options button span{padding:0 8px}
-#introBuilder .ib-input-illustration{width:100%;max-width:400px;height:150px;object-fit:cover;border-radius:10px}
-@media(max-width:700px){#introBuilder .ib-options button img{height:140px}}
-#introBuilder .ib-options button .ib-photo-caption{font-size:14px;font-weight:400;color:#526b7b;padding:0 12px;line-height:1.45}
-#introBuilder .ib-text-options button{padding:24px 16px;min-height:110px;justify-content:center;background:#f5f9fc}
-#introBuilder .ib-photo-options button:not(:has(img)){justify-content:center;padding:24px 16px;background:#f5f9fc}
-#introBuilder .ib-options button img{object-fit:contain;background:#eef3f6;height:175px}
+#introBuilder .ib-length {
+  border: 0;
+  margin: 18px 0 0;
+  padding: 0;
+}
+#introBuilder .ib-length legend {
+  font-size: 23px;
+  font-weight: 750;
+  margin-bottom: 12px;
+}
+#introBuilder .ib-length-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+#introBuilder .ib-length-options button {
+  flex-direction: column;
+  gap: 4px;
+  min-height: 88px;
+}
+#introBuilder .ib-length-options button strong {
+  font-size: 24px;
+}
+#introBuilder .ib-length-options button span {
+  font-size: 18px;
+}
+#introBuilder .ib-length-options button[aria-pressed="true"] {
+  border: 3px solid #008878;
+  background: #e1f3ef;
+  color: #006a5e;
+}
+#introBuilder #ibLengthStatus {
+  font-size: 17px;
+  color: #52617c;
+}
 
-#introBuilder .ib-options button img.ib-real-photo{height:165px;object-fit:contain;background:#f1f4f6}
-#introBuilder .ib-options button img.ib-symbol{height:120px;object-fit:contain;background:#f1f6f9;padding:12px}
-#introBuilder .ib-options button{justify-content:flex-start}
-@media(max-width:700px){#introBuilder .ib-options button img.ib-real-photo{height:145px}#introBuilder .ib-options button img.ib-symbol{height:110px}}
+/* 사진의 원래 비율 유지 */
+#introBuilder .ib-options img,
+#introBuilder.ib-six .ib-options img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}

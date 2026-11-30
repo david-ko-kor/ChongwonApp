@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>청원학교 | 디지털 생활 활동</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="security.css?v=sms3">
+  <link rel="stylesheet" href="game-maker.css?v=sixgames1">
+<link rel="stylesheet" href="intro-builder.css?v=complete1130">
+</head>
+
+<body>
+  <header>
+    <div>
+      <p class="eyebrow">청원학교</p>
+      <!-- <h1>나의 미래 이야기</h1> -->
+    </div>
+    <button id="homeButton" class="home-button hidden" type="button">⌂ 처음 화면</button>
+  </header>
+
+  <main>
+    <section id="home" class="home-screen">
+      <div class="home-title">
+
+        <h2>오늘은 무엇을 할까요?</h2>
+
+      </div>
+      <div class="mission-grid">
+        <button id="securityModeButton" class="mission-card security-card" type="button" aria-label="디지털 생활 실습실">
+          <span class="mission-icon" aria-hidden="true"><svg viewBox="0 0 64 64">
+              <path d="M32 7l20 8v14c0 13-8.5 23-20 28C20.5 52 12 42 12 29V15l20-8z"></path>
+              <path d="M32 21v16"></path>
+              <path d="M32 45h.1"></path>
+            </svg></span>
+          <strong>디지털 생활 실습실</strong>
+
+        </button>
+        <button id="gameMakerModeButton" class="mission-card game-maker-card" type="button" aria-label="게임 만들기">
+          <span class="mission-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M19 20h26c8 0 13 22 9 26-4 4-11-5-14-5H24c-3 0-10 9-14 5-4-4 1-26 9-26z"></path><path d="M20 27v12M14 33h12M42 29h.1M48 35h.1"></path></svg></span>
+          <strong>게임 만들기</strong>
+        </button>
+
+        <button id="copyPracticeModeButton" class="mission-card practice-card" type="button" aria-label="복사 붙여넣기 연습">
+          <span class="mission-icon" aria-hidden="true"><svg viewBox="0 0 64 64">
+              <rect x="22" y="14" width="28" height="36" rx="5"></rect>
+              <path d="M14 22v28a6 6 0 0 0 6 6h22"></path>
+              <path d="M29 27h14"></path>
+              <path d="M29 37h10"></path>
+            </svg></span>
+          <strong>연습</strong>
+
+        </button>
+        <button id="futureModeButton" class="mission-card future-card" type="button" aria-label="미래의 나를 만들어요">
+          <span class="mission-icon" aria-hidden="true"><svg viewBox="0 0 64 64">
+              <path d="M32 8l5.8 15.2L54 29l-15.2 5.8L32 56l-6.8-21.2L10 29l16.2-5.8L32 8z"></path>
+              <path d="M49 8v10"></path>
+              <path d="M44 13h10"></path>
+            </svg></span>
+          <strong>미래의 나</strong>
+
+        </button>
+        <button id="introModeButton" class="mission-card intro-card" type="button" aria-label="나를 소개해요">
+          <span class="mission-icon" aria-hidden="true"><svg viewBox="0 0 64 64">
+              <circle cx="32" cy="23" r="10"></circle>
+              <path d="M16 51c3.5-10 11-15 16-15s12.5 5 16 15"></path>
+            </svg></span>
+          <strong>나를 소개해요</strong>
+
+        </button>
+
+
+
+
+      </div>
+      <div class="privacy-note">개인정보,자세한 주소, 전화번호는 쓰지 않아요.</div>
+    </section>
+
+    <section id="introForm" class="panel hidden"><div id="introBuilder"></div></section>
+
+    <section id="futureWelcome" class="welcome hidden">
+      <div class="hero-copy">
+        <!-- <span class="badge">3차시 활동</span> -->
+        <h2>그림을 고르면<br>AI 문장이 완성돼요</h2>
+        <p>글을 길게 쓰지 않아도 괜찮아요.<br>나와 가까운 그림을 하나씩 골라요.</p>
+        <button id="startButton" class="primary" type="button">시작하기</button>
+      </div>
+    </section>
+
+    <section id="picker" class="picker hidden" aria-live="polite">
+      <div class="progress">
+        <div id="progressBar"></div>
+      </div>
+      <p id="progressText" class="progress-text"></p>
+      <div class="question">
+        <h2 id="questionTitle"></h2>
+        <p id="questionHelp"></p>
+        <div id="options" class="options"></div>
+      </div>
+      <div class="nav">
+        <button id="prevButton" class="secondary" type="button">이전</button>
+        <button id="skipButton" class="secondary" type="button">잘 모르겠어요</button>
+        <button id="nextButton" class="primary" type="button">다음</button>
+      </div>
+    </section>
+
+    <section id="futureResult" class="result hidden" aria-live="polite">
+      <span class="badge">AI 문장 완성!</span>
+      <h2>생성형 AI에 부탁할 문장</h2>
+      <div id="summary" class="summary"></div>
+      <label class="prompt-label" for="promptText">필요하면 선생님과 함께 문장을 고쳐요.</label>
+      <textarea id="promptText" rows="9"></textarea>
+      <div class="result-buttons">
+        <button id="copyButton" class="primary" type="button">AI 문장 복사하기</button>
+        <a href="https://gemini.google.com/" target="_blank" rel="noopener" class="secondary duck-link">제미나이</a>
+        <a href="https://duck.ai/" target="_blank" rel="noopener" class="secondary duck-link">Duck AI 열기</a>
+
+
+        <button id="restartFutureButton" class="secondary" type="button">다시 고르기</button>
+      </div>
+      <p id="copyStatus" class="copy-status" aria-live="assertive"></p>
+
+    </section>
+
+    <section id="gameMaker" class="panel hidden" aria-label="게임 만들기">
+      <div id="gameMakerApp"></div>
+    </section>
+
+    <section id="copyPractice" class="panel practice-panel hidden" aria-live="polite">
+      <span class="badge orange">연습 활동</span>
+      <h2>복사 붙여넣기 연습</h2>
+
+      <p id="practiceStepText" class="practice-step-text"></p>
+      <p id="practiceGuide" class="practice-guide-text"></p>
+      <div id="practiceTargetBox" class="copy-target" aria-label="드래그로 지정할 글자">
+        <span id="practiceTarget"></span>
+      </div>
+      <label id="practiceInputArea" class="practice-field" for="practiceInput">
+        <span>아래 칸을 누르고 Ctrl+V를 눌러요</span>
+        <textarea id="practiceInput" rows="4" autocomplete="off"></textarea>
+      </label>
+      <div class="practice-actions">
+        <button id="practiceNextButton" class="secondary orange-border" type="button">다음 단계</button>
+        <button id="practiceRestartButton" class="secondary orange-border hidden" type="button">다시하기</button>
+        <button id="practiceHomeButton" class="secondary orange-border hidden" type="button">처음 화면으로</button>
+      </div>
+      <p id="practiceStatus" class="practice-status" aria-live="assertive"></p>
+      </div>
+
+    </section>
+
+    <div id="practiceCompleteModal" class="modal-backdrop hidden" role="dialog" aria-modal="true"
+      aria-labelledby="practiceCompleteTitle">
+      <div class="complete-modal">
+        <div class="complete-icon" aria-hidden="true">🎉</div>
+        <h2 id="practiceCompleteTitle">축하합니다!</h2>
+        <p>10단계 연습을 모두 끝냈어요.</p>
+        <p class="complete-small">복사와 붙여넣기를 잘 연습했어요.</p>
+        <div class="practice-actions">
+          <button id="modalPracticeRestartButton" class="secondary orange-border" type="button">다시하기</button>
+          <button id="modalPracticeHomeButton" class="secondary orange-border" type="button">처음 화면으로</button>
+          <button id="modalPracticeCloseButton" class="secondary orange-border" type="button">닫기</button>
+        </div>
+      </div>
+    </div>
+
+    <section id="securityTest" class="panel security-panel hidden" aria-label="디지털 생활 실습실">
+      <div id="securityApp"></div>
+    </section>
+  </main>
+  <script src="config.js?v=lengthbuttons6"></script>
+  <script src="privacy-detector.js?v=sms3"></script>
+  <script src="security.js?v=sms3"></script>
+  <script src="game-catalog.js?v=sixgames1"></script>
+  <script src="game-maker.js?v=sixgames1"></script>
+  <script src="intro-builder-length-v7.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
